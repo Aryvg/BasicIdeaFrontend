@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Beautiful Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 360px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      color: #777;
+    }
+
+    .tab.active {
+      border-bottom: 2px solid #2575fc;
+      color: #2575fc;
+      font-weight: bold;
+    }
+
+    form {
+      display: none;
+    }
+
+    form.active {
+      display: block;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #2575fc;
+      color: white;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .msg {
+      height: 18px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Welcome</h2>
+
+    <div class="tabs">
+      <div class="tab js-login active" >Login</div>
+      <div class="tab js-sign-up">Sign Up</div>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="login" class="active">
+      <input id="usernamel" type="username" placeholder="Username" required>
+      <input id="passwordl" type="password" placeholder="Password" required>
+      <p class="notfound"></p>
+      <button class="login-button" type="button">Login</button>
+    </form>
+
+    <!-- SIGN UP -->
+    <form id="signup">
+      <input type="text" id="username" placeholder="username">
+      <div id="username-msg" class="msg"></div>
+
+      <input type="email" id="email" placeholder="Email">
+      <div id="email-msg" class="msg"></div>
+
+      <input type="password" id="password" placeholder="Password">
+      <div id="password-msg" class="msg"></div>
+
+      <input type="text" id="age" placeholder="Age">
+      <div id="age-msg" class="msg"></div>
+
+      <input type="text" id="job" placeholder="Job">
+      <div id="job-msg" class="msg"></div>
+
+      <select id="country">
+        <option value="">Select Country</option>
+      </select>
+      <div id="country-msg" class="msg"></div>
+
+      <button class="create-account-button" type="button">Create Account</button>
+    </form>
+  </div>
+
+<script src="html/html.js" type="module"></script>
+
+
+
+</body>
+
+</html>
+

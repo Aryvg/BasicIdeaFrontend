@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+/* ================= EDIT FORM MODERN STYLES ================= */
+.edit-form {
+  background: #f8faff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(74,74,255,0.08);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid #e0e7ff;
+}
+.edit-form label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a4aff;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.edit-form input[type="text"] {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.edit-form input[type="text"]:focus {
+  border-color: #4a4aff;
+  box-shadow: 0 0 0 4px rgba(74,74,255,0.12);
+  outline: none;
+}
+.edit-form textarea {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.edit-form textarea:focus {
+  border-color: #4a4aff;
+  box-shadow: 0 0 0 4px rgba(74,74,255,0.12);
+  outline: none;
+}
+.edit-form input[type="file"] {
+  padding: 10px 0;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  background: #eef2ff;
+  color: #2575fc;
+}
+.edit-form button[type="submit"] {
+  margin-top: 10px;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #4aafff, #4a4aff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(74,74,255,0.13);
+}
+.edit-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(74,74,255,0.18);
+}
+.edit-form .cancel-edit {
+  margin-top: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255,71,87,0.13);
+}
+.edit-form .cancel-edit:hover {
+  background: linear-gradient(135deg, #ff6b81, #ff4757);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255,71,87,0.18);
+}
+   /* ================= GLOBAL RESET ================= */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #eef2f7;
+  padding: 20px;
+  color: #333;
+}
+
+/* ================= HEADER ================= */
+header {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #fff;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.logout-btn {
+  background: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #2575fc;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+/* ================= WF-CARD FORM ================= */
+.wf-wrapper {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.wf-card {
+  width: 100%;
+  max-width: 750px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 35px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wf-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+}
+
+.wf-title {
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 26px;
+  color: #4a4aff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.wf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.wf-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.wf-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-field label {
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #444;
+}
+
+.wf-field input[type="text"],
+.wf-field input[type="file"] {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  transition: all 0.3s ease;
+}
+
+.wf-field input:focus {
+  border-color: #4a4aff;
+  box-shadow: 0 0 0 4px rgba(74,74,255,0.15);
+  outline: none;
+}
+
+/* COMMENTS */
+.wf-comments-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wf-comment-input-area {
+  display: flex;
+  gap: 10px;
+}
+
+.wf-comment-input-area input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+}
+
+.wf-comment-input-area button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4a4aff, #6a11cb);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wf-comment-input-area button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.wf-comments-container {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 5px;
+}
+
+.wf-comment {
+  padding: 10px 14px;
+  background: #eef2ff;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* SUBMIT BUTTON */
+.wf-submit-btn {
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #4a4aff, #6a11cb);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wf-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(74,74,255,0.2);
+}
+
+/* ================= CONTAINER & PRODUCT CARDS ================= */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* PRODUCT CARD */
+.product-container {
+  background: #fff;
+  border-radius: 18px;
+  border:2px solid grey;
+  padding: 20px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.product-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* PRODUCT TEXT */
+.firstname, .secondname, .job {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2575fc;
+  letter-spacing: 0.5px;
+}
+
+.good {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ta {
+  background: #eef2ff;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #333;
+}
+
+/* IMAGES & VIDEOS */
+.image-container img{
+  /* width: 200px; */
+  height:80px;
+  width:40px;
+  border-radius: 16px;
+  object-fit: cover;
+  max-height: 200px;
+  transition: transform 0.3s ease;
+}
+.video-container video {
+  width: 200px;
+  height:200px;
+  border-radius: 16px;
+  object-fit: cover;
+  max-height: 200px;
+  transition: transform 0.3s ease;
+}
+
+.image-container img:hover,
+.video-container video:hover {
+  transform: scale(1.05);
+}
+
+/* EDIT & DELETE BUTTONS */
+button.edit,
+button.delete {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+button.edit {
+  background: linear-gradient(135deg, #4aafff, #4a4aff);
+  color: #fff;
+}
+
+button.edit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74,74,255,0.3);
+}
+
+button.delete {
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  color: #fff;
+}
+
+button.delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255,71,87,0.3);
+}
+
+/* RESPONSIVE TAG CONTAINER */
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: #e0f0ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #2575fc;
+  font-weight: 600;
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Dashboard</h1> <button class="logout-btn">Logout</button>
+  </header>
+  <section class="wf-wrapper">
+    <div class="wf-card">
+      <h2 class="wf-title">Upload Profile</h2>
+      <form id="wfForm" class="wf-form">
+        <div class="wf-row">
+          <div class="wf-field"> <label>First Name</label> <input type="text" id="wfFirstName" required> </div>
+          <div class="wf-field"> <label>Last Name</label> <input type="text" id="wfLastName" required> </div>
+          <div class="wf-field"> <label>Job</label> <input type="text" id="job" required> </div>
+        </div>
+        <div class="wf-field"> <label>Upload Image</label> <input type="file" id="wfImage" accept="image/*"> </div>
+        <div class="wf-field"> <label>Upload PC File</label> <input type="file" id="wfFile"> </div>
+        <!-- COMMENT WATERFALL -->
+        <div class="wf-comments-box"> <label>Comments</label>
+          <div class="wf-comment-input-area"> <input type="text" id="wfCommentInput" placeholder="Type comment...">
+            <button type="button" id="wfSendComment">Send</button> </div>
+          <div id="wfCommentsContainer" class="wf-comments-container"></div>
+        </div> <button type="button" class="wf-submit-btn" id="upload-btn">Upload</button>
+      </form>
+    </div>
+  </section>
+  <div class="container"> </div>
+  <script src="html2/html2.js" type="module"></script>
+  <script src="html2/Head.js" type="module"></script>
+</body>
